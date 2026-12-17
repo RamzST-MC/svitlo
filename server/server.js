@@ -102,6 +102,19 @@ async function syncHoe() {
   console.log('sync ok, дати:', [...seen].join(', '));
 }
 const sync = () => SOURCE === 'hoe' ? syncHoe() : syncGeneric();
+const visits = { total: 0, byDay: {}, active5m: new Map(), uniqueToday: new Set(), currentDate: "" };
+function trackVisit(req) {
+  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  const d = today();
+  if (visits.currentDate !== d) { visits.currentDate = d; visits.uniqueToday.clear(); }
+  visits.total++;
+  visits.byDay[d] = (visits.byDay[d] || 0) + 1;
+  visits.uniqueToday.add(ip);
+  visits.active5m.set(ip, now);
+  for (const [k, v] of visits.active5m.entries()) { if (now - v > 300000) visits.active5m.delete(k); }
+}
+
 
 if (SOURCE !== 'off') { const run = () => sync().catch(e => console.error('sync:', e.message)); run(); setInterval(run, EVERY); }
 
@@ -113,6 +126,7 @@ http.createServer((req, res) => {
   req.on('data', c => body += c).on('end', () => {
     const json = (c, o) => { res.writeHead(c, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
     if (req.method === 'GET' && url.pathname === '/schedule') {
+      trackVisit(req);
       const d = read();
       return json(200, { ...d, serverTime: new Date().toISOString() });
     }
@@ -155,7 +169,7 @@ http.createServer((req, res) => {
       }
       if (req.method === 'GET' && url.pathname === '/status') {
         let version = ''; try { version = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: __dirname }).toString().trim(); } catch {}
-        return json(200, { lastSync, source: SOURCE, everySeconds: EVERY / 1000, version });
+        return json(200, { lastSync, source: SOURCE, everySeconds: EVERY / 1000, version, visits: { active5m: visits.active5m.size, uniqueToday: visits.uniqueToday.size, requestsToday: visits.byDay[today()] || 0, total: visits.total } });
       }
       if (req.method === 'POST' && url.pathname === '/notice') { const d = read(); d.notice = body.trim().slice(0, 500); fs.writeFileSync(FILE, JSON.stringify(d)); return json(200, { ok: true }); }
       if (req.method === 'POST' && url.pathname === '/update') {

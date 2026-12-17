@@ -477,6 +477,31 @@ function render(){
         </div>
       </div>
 
+      
+      <!-- APP VISIT METRICS CARD -->
+      <div class="card span-full">
+        <div class="card-title">📱 Метрика відвідувань застосунку</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+          <div style="background:var(--bg); border:1px solid var(--bd); padding:14px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:var(--tx-mut);">Активні пристрої (5 хв)</div>
+            <div style="font-size:24px; font-weight:700; color:var(--on);">${(st.visits && st.visits.active5m) || 0}</div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--bd); padding:14px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:var(--tx-mut);">Унікальні пристрої за сьогодні</div>
+            <div style="font-size:24px; font-weight:700; color:var(--acc);">${(st.visits && st.visits.uniqueToday) || 0}</div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--bd); padding:14px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:var(--tx-mut);">Запитів за сьогодні</div>
+            <div style="font-size:24px; font-weight:700; color:var(--warn);">${(st.visits && st.visits.requestsToday) || 0}</div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--bd); padding:14px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:var(--tx-mut);">Всього запитів (сесія)</div>
+            <div style="font-size:24px; font-weight:700; color:var(--tx);">${(st.visits && st.visits.total) || 0}</div>
+          </div>
+        </div>
+      </div>
+
+
       <!-- GLOBAL NOTICE CARD -->
       <div class="card span-full">
         <div class="card-title">📢 Повідомлення для користувачів</div>
