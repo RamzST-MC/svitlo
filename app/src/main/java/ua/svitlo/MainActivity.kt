@@ -954,10 +954,7 @@ fun HourGrid(a: List<Int>, nowH: Int, onTap: ((Int) -> Unit)?) {
                 Box(Modifier.weight(1f).aspectRatio(1.2f).background(cellColor(a[h]), RoundedCornerShape(8.dp))
                     .let { if (h == nowH) it.background(Color.White.copy(alpha = 0.25f), RoundedCornerShape(8.dp)) else it }
                     .let { m -> if (onTap != null) m.clickable { onTap(h) } else m }, contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("%02d:00".format(h), color = Color.White, fontSize = 11.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                        Text("–%02d:00".format(h + 1), color = Color.White.copy(alpha = 0.85f), fontSize = 9.sp)
-                    }
+                    Text("%02d:00".format(h), color = Color.White, fontSize = 12.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                 }
             }
         }
