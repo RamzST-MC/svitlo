@@ -126,7 +126,10 @@ http.createServer((req, res) => {
   req.on('data', c => body += c).on('end', () => {
     const json = (c, o) => { res.writeHead(c, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
     if (req.method === 'GET' && url.pathname === '/schedule') {
-      trackVisit(req);
+      const isAdmin = (req.headers['x-admin-token'] && req.headers['x-admin-token'] === TOKEN) || (req.headers['referer'] && req.headers['referer'].includes('/admin'));
+      if (!isAdmin) {
+        trackVisit(req);
+      }
       const d = read();
       return json(200, { ...d, serverTime: new Date().toISOString() });
     }
