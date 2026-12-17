@@ -237,6 +237,9 @@ class Repo(ctx: Context) {
     var themeMode: String
         get() = sp.getString("theme_mode", "system")!!
         set(v) = sp.edit { putString("theme_mode", v) }
+    var refreshInterval: Int
+        get() = sp.getInt("refresh_interval", 15)
+        set(v) = sp.edit { putInt("refresh_interval", v) }
     var maintenanceAccessCode: String
         get() = sp.getString("maintenance_access_code", "")!!
         set(v) = sp.edit { putString("maintenance_access_code", v) }
@@ -320,6 +323,11 @@ class VM(app: Application) : AndroidViewModel(app) {
     var maintenanceAccessStatus by mutableStateOf("")
     var themeMode by mutableStateOf(repo.themeMode)
     var notificationsEnabled by mutableStateOf(repo.notificationsEnabled)
+    var refreshInterval by mutableIntStateOf(repo.refreshInterval)
+    fun changeRefreshInterval(seconds: Int) {
+        refreshInterval = seconds
+        repo.refreshInterval = seconds
+    }
     var update by mutableStateOf<Pair<Int, String>?>(null)
     var updateTestMode by mutableStateOf(false)
     private var lastCheck = 0L
@@ -757,7 +765,7 @@ private fun AutoQueueChecker(vm: VM, checkKey: Int) {
 fun App(vm: VM = viewModel()) {
     var tab by remember { mutableIntStateOf(0) }
     var autoCheckKey by remember { mutableIntStateOf(0) }
-    var refreshCountdown by remember { mutableIntStateOf(3) }
+    var refreshCountdown by remember(vm.refreshInterval) { mutableIntStateOf(vm.refreshInterval) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
         val obs = LifecycleEventObserver { _, e ->
@@ -765,19 +773,19 @@ fun App(vm: VM = viewModel()) {
                 vm.refresh()
                 vm.checkUpdate()
                 autoCheckKey++
-                refreshCountdown = 3
+                refreshCountdown = vm.refreshInterval
             }
         }
         owner.lifecycle.addObserver(obs)
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(vm.refreshInterval) {
         while (true) {
             delay(1.seconds)
             if (refreshCountdown <= 1) {
                 vm.refresh()
                 autoCheckKey++
-                refreshCountdown = 3
+                refreshCountdown = vm.refreshInterval
             } else {
                 refreshCountdown--
             }
@@ -1248,6 +1256,18 @@ fun SettingsScreen(vm: VM) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             RadioButton(selected = vm.themeMode == mode, onClick = { vm.changeThemeMode(mode) })
+            Text(label)
+        }
+    }
+
+    Spacer(Modifier.height(8.dp))
+    Text("Інтервал автооновлення", style = MaterialTheme.typography.titleLarge)
+    listOf(15 to "15 секунд", 30 to "30 секунд", 60 to "1 хвилина").forEach { (sec, label) ->
+        Row(
+            Modifier.fillMaxWidth().clickable { vm.changeRefreshInterval(sec) },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RadioButton(selected = vm.refreshInterval == sec, onClick = { vm.changeRefreshInterval(sec) })
             Text(label)
         }
     }
