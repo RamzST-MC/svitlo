@@ -205,7 +205,7 @@ fun toJson(s: Sched) = JSONObject().put("queues", JSONObject().also { o ->
 class Repo(ctx: Context) {
     private val sp = ctx.getSharedPreferences("svitlo", 0)
     var server: String
-        get() = sp.getString("server", "http://10.0.2.2:3000")!!
+        get() = sp.getString("server", "http://46.63.13.178:3000")!!
         set(v) = sp.edit { putString("server", v.trim()) }
     var pin: String
         get() = sp.getString("pin", "1234")!!

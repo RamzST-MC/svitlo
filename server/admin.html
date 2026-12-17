@@ -348,7 +348,48 @@ function render(){
           ${a.map((v,i)=>`<button class="c${v===1?' s1':''}" onclick="tap(${i})">${p(i)}:00<i>–${p(i+1)}:00</i></button>`).join('')}
         </div>
 
-        <div class="mut">Натискання змінює стан: <strong style="color:var(--on);">Зелений = Є світло</strong> · <strong style="color:var(--off);">Червоний = Немає світла</strong></div>
+        <!-- METRICS SUMMARY CARD FOR ALL QUEUES -->
+      ${(() => {
+        const metrics = Q.map(qName => {
+          const hours = (D.queues[qName] || {})[date] || Array(24).fill(0);
+          const offCount = hours.filter(v => v === 1).length;
+          const onCount = 24 - offCount;
+          return { q: qName, off: offCount, on: onCount };
+        });
+        const totalOff = metrics.reduce((sum, m) => sum + m.off, 0);
+        const avgOff = (totalOff / Q.length).toFixed(1);
+        const totalOn = metrics.reduce((sum, m) => sum + m.on, 0);
+        const avgOn = (totalOn / Q.length).toFixed(1);
+        return `
+          <div class="card span-full">
+            <div class="card-title">📊 Зведена метрика за датою (${date})</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px;">
+              <div style="background:var(--bg); border:1px solid var(--bd); padding:12px; border-radius:8px; text-align:center;">
+                <div style="font-size:12px; color:var(--tx-mut);">Середнє відключення</div>
+                <div style="font-size:22px; font-weight:700; color:var(--off);">${avgOff} год / чергу</div>
+              </div>
+              <div style="background:var(--bg); border:1px solid var(--bd); padding:12px; border-radius:8px; text-align:center;">
+                <div style="font-size:12px; color:var(--tx-mut);">Середній час зі світлом</div>
+                <div style="font-size:22px; font-weight:700; color:var(--on);">${avgOn} год / чергу</div>
+              </div>
+              <div style="background:var(--bg); border:1px solid var(--bd); padding:12px; border-radius:8px; text-align:center;">
+                <div style="font-size:12px; color:var(--tx-mut);">Всього годин відключень</div>
+                <div style="font-size:22px; font-weight:700; color:var(--warn);">${totalOff} год (всі черги)</div>
+              </div>
+            </div>
+
+            <div style="font-size:13px; font-weight:600; margin-bottom:8px; color:var(--tx-mut);">Метрика по кожній черзі:</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap:8px;">
+              ${metrics.map(m => `
+                <div style="background:var(--bg); border:1px solid var(--bd); padding:8px 10px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+                  <span style="font-weight:600;">Черга ${m.q}</span>
+                  <span style="color:var(--off); font-weight:700;">${m.off} год</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      })()}
 
         <div class="btn-group">
           <button class="btn s" onclick="save()">Зберегти графік</button>
