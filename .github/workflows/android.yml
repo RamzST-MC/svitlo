@@ -36,7 +36,7 @@ jobs:
         run: gradle assembleDebug --no-daemon -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ steps.ver.outputs.code }}
       
       - name: Copy APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk svitlo-v${{ steps.ver.outputs.name }}.apk
+        run: cp app/build/outputs/apk/debug/svitlo-debug.apk svitlo-v${{ steps.ver.outputs.name }}.apk
       
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
