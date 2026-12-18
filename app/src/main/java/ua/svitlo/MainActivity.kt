@@ -805,8 +805,20 @@ fun App(vm: VM = viewModel()) {
         MaintenanceScreen(vm)
     } else {
         Scaffold(bottomBar = {
+        val isTestApp = BuildConfig.DEBUG || appContext.packageName.endsWith(".test")
         NavigationBar {
             NavigationBarItem(selected = tab == 0, onClick = { tab = 0 }, icon = { Text("💡") }, label = { Text("Графік") })
+            if (isTestApp) {
+                NavigationBarItem(
+                    selected = false,
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, "https://www.privat24.ua/send/lbjnp".toUri())
+                        appContext.startActivity(intent)
+                    },
+                    icon = { Text("❤️") },
+                    label = { Text("Підтримка") }
+                )
+            }
             if (adminTabEnabled) {
                 NavigationBarItem(selected = tab == 1, onClick = { tab = 1 }, icon = { Text("🛠️") }, label = { Text("Адмін") })
             }
