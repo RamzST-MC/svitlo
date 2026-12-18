@@ -33,12 +33,12 @@ jobs:
           echo "Building version: $VERSION_NAME (code: $VERSION_CODE)"
       
       - name: Build APK
-        run: gradle assembleProdDebug assembleDevDebug --no-daemon -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ steps.ver.outputs.code }}
+        run: gradle assembleRelease assembleDebug --no-daemon -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ steps.ver.outputs.code }}
       
       - name: Copy APK
         run: |
-          cp app/build/outputs/apk/prod/debug/svitlo-prod-debug.apk svitlo-v${{ steps.ver.outputs.name }}.apk
-          cp app/build/outputs/apk/dev/debug/svitlo-dev-debug.apk svitlo-test-v${{ steps.ver.outputs.name }}.apk
+          cp app/build/outputs/apk/release/svitlo.apk svitlo-v${{ steps.ver.outputs.name }}.apk
+          cp app/build/outputs/apk/debug/svitlo-test.apk svitlo-test-v${{ steps.ver.outputs.name }}.apk
       
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3

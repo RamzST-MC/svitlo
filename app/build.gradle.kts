@@ -34,9 +34,12 @@ android {
 
     buildTypes {
         getByName("debug") {
+            applicationIdSuffix = ".test"
+            resValue("string", "app_name", "svitlo Test")
             signingConfig = signingConfigs.getByName("svitlo")
         }
         getByName("release") {
+            resValue("string", "app_name", "svitlo")
             signingConfig = signingConfigs.getByName("svitlo")
             isMinifyEnabled = false
         }
@@ -56,23 +59,10 @@ android {
         jvmTarget = "17"
     }
 
-    flavorDimensions += "environment"
-    productFlavors {
-        create("prod") {
-            dimension = "environment"
-            resValue("string", "app_name", "svitlo")
-        }
-        create("dev") {
-            dimension = "environment"
-            applicationIdSuffix = ".test"
-            resValue("string", "app_name", "svitlo Test")
-        }
-    }
-
     applicationVariants.all {
         outputs.all {
             val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            output.outputFileName = "svitlo-${flavorName}-${buildType.name}.apk"
+            output.outputFileName = if (buildType.name == "debug") "svitlo-test.apk" else "svitlo.apk"
         }
     }
 }
