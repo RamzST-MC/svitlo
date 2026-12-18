@@ -56,10 +56,23 @@ android {
         jvmTarget = "17"
     }
 
+    flavorDimensions += "environment"
+    productFlavors {
+        create("prod") {
+            dimension = "environment"
+            resValue("string", "app_name", "svitlo")
+        }
+        create("dev") {
+            dimension = "environment"
+            applicationIdSuffix = ".test"
+            resValue("string", "app_name", "svitlo Test")
+        }
+    }
+
     applicationVariants.all {
         outputs.all {
             val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            output.outputFileName = "svitlo-${buildType.name}.apk"
+            output.outputFileName = "svitlo-${flavorName}-${buildType.name}.apk"
         }
     }
 }
