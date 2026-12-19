@@ -37,11 +37,13 @@ android {
             applicationIdSuffix = ".test"
             resValue("string", "app_name", "svitlo Test")
             signingConfig = signingConfigs.getByName("svitlo")
+            buildConfigField("boolean", "IS_TEST_BUILD", "true")
         }
         getByName("release") {
             resValue("string", "app_name", "svitlo")
             signingConfig = signingConfigs.getByName("svitlo")
             isMinifyEnabled = false
+            buildConfigField("boolean", "IS_TEST_BUILD", "false")
         }
     }
 
