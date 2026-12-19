@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">svitlo</string>
+    <string name="widget_status_title">РЎРІС–С‚Р»Рѕ: РџРѕС‚РѕС‡РЅРёР№ СЃС‚Р°С‚СѓСЃ</string>
+    <string name="widget_timeline_title">РЎРІС–С‚Р»Рѕ: Р“СЂР°С„С–Рє РЅР° 24Рі</string>
+    <string name="widget_countdown_title">РЎРІС–С‚Р»Рѕ: Р’С–РґР»С–Рє РґРѕ Р·РјС–РЅРё</string>
+    <string name="widget_multi_queue_title">РЎРІС–С‚Р»Рѕ: Р’СЃС– С‡РµСЂРіРё</string>
+    <string name="widget_schedule_list_title">РЎРІС–С‚Р»Рѕ: Р”РµС‚Р°Р»СЊРЅРёР№ СЂРѕР·РєР»Р°Рґ</string>
+</resources>

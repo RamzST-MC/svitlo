@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -25,6 +25,71 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
             </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".widget.StatusWidgetProvider"
+            android:label="@string/widget_status_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="ua.svitlo.ACTION_REFRESH_WIDGETS"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/status_widget_info"/>
+        </receiver>
+
+        <receiver
+            android:name=".widget.TimelineWidgetProvider"
+            android:label="@string/widget_timeline_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="ua.svitlo.ACTION_REFRESH_WIDGETS"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/timeline_widget_info"/>
+        </receiver>
+
+        <receiver
+            android:name=".widget.CountdownWidgetProvider"
+            android:label="@string/widget_countdown_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="ua.svitlo.ACTION_REFRESH_WIDGETS"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/countdown_widget_info"/>
+        </receiver>
+
+        <receiver
+            android:name=".widget.MultiQueueWidgetProvider"
+            android:label="@string/widget_multi_queue_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="ua.svitlo.ACTION_REFRESH_WIDGETS"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/multi_queue_widget_info"/>
+        </receiver>
+
+        <receiver
+            android:name=".widget.ScheduleListWidgetProvider"
+            android:label="@string/widget_schedule_list_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="ua.svitlo.ACTION_REFRESH_WIDGETS"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/schedule_list_widget_info"/>
         </receiver>
     </application>
 </manifest>

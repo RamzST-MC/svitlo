@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/widget_queue_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Р РѕР·РєР»Р°Рґ вЂ” Р§РµСЂРіР° --"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <ImageView
+            android:id="@+id/widget_btn_refresh"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/ic_refresh"
+            android:contentDescription="Refresh" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/widget_schedule_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ СЂРѕР·РєР»Р°РґСѓ..."
+            android:textColor="#CBD5E1"
+            android:textSize="11sp"
+            android:lineSpacingExtra="2dp" />
+    </ScrollView>
+</LinearLayout>
