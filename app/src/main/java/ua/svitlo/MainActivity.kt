@@ -985,15 +985,7 @@ fun HourGrid(a: List<Int>, nowH: Int, onTap: ((Int) -> Unit)?) {
 @Composable
 fun UserScreen(vm: VM, refreshCountdown: Int) {
     val context = LocalContext.current
-    OutlinedButton(
-        onClick = {
-            val intent = Intent(Intent.ACTION_VIEW, "https://github.com/RamzST-MC/svitlo".toUri())
-            context.startActivity(intent)
-        },
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text("\u2615 \u041f\u0456\u0434\u0442\u0440\u0438\u043c\u0430\u0442\u0438 \u0440\u043e\u0437\u0440\u043e\u0431\u043d\u0438\u043a\u0430")
-    }
+    
 
     var dayOff by remember { mutableIntStateOf(0) }
     val now = LocalDateTime.now()
