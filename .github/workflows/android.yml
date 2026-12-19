@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [main, test]
+    branches: [main]
     paths: ['app/**', 'gradle/**', 'build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', '.github/workflows/android.yml']
   workflow_dispatch: {}
 permissions:
@@ -11,18 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      
+
       - uses: actions/setup-java@v5
-        with: 
+        with:
           distribution: 'temurin'
           java-version: '17'
-          
+
       - uses: android-actions/setup-android@v4
-      
+
       - uses: gradle/actions/setup-gradle@v5
-        with: 
+        with:
           gradle-version: '8.10.2'
-      
+
       - name: Read version from gradle.properties
         id: ver
         run: |
@@ -31,15 +31,14 @@ jobs:
           echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "Building version: $VERSION_NAME (code: $VERSION_CODE)"
-      
+
       - name: Build APK
-        run: gradle assembleRelease assembleDebug --no-daemon -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ steps.ver.outputs.code }}
-      
+        run: gradle assembleRelease --no-daemon -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ steps.ver.outputs.code }}
+
       - name: Copy APK
         run: |
           cp app/build/outputs/apk/release/svitlo.apk svitlo-v${{ steps.ver.outputs.name }}.apk
-          cp app/build/outputs/apk/debug/svitlo-test.apk svitlo-test-v${{ steps.ver.outputs.name }}.apk
-      
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
@@ -47,6 +46,5 @@ jobs:
           name: Svitlo v${{ steps.ver.outputs.name }}
           files: |
             svitlo-v${{ steps.ver.outputs.name }}.apk
-            svitlo-test-v${{ steps.ver.outputs.name }}.apk
           body: "Android version code: ${{ steps.ver.outputs.code }}"
           generate_release_notes: true
